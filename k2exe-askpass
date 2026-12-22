@@ -1,0 +1,12 @@
+#!/usr/bin/env python3
+"""Password dialog used by 'sudo -A' when the GUI installs."""
+import sys
+import tkinter as tk
+from tkinter import simpledialog
+
+root = tk.Tk()
+root.withdraw()
+password = simpledialog.askstring("Password required", "Enter your password to install software:", show="*")
+if password is None:
+    sys.exit(1)
+print(password)
