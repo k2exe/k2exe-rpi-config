@@ -1,5 +1,29 @@
 ## K2EXE RPI config
 
+Installer for amateur radio software that is missing or out of date in the Raspberry Pi OS
+repositories. Supports bookworm and trixie (arm64 tested; armhf untested). WSJT-X and JS8Call need trixie on a 64-bit OS.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/k2exe/k2exe-rpi-config/master/install.sh | bash
+```
+
+Then start **K2EXE Ham Radio Installer** from the menu, or:
+
+```bash
+~/k2exe-rpi-config/k2exe-installer              # GUI, or text menu over SSH
+~/k2exe-rpi-config/k2exe-installer list         # installed, latest and apt versions
+sudo ~/k2exe-rpi-config/k2exe-installer install fldigi pat
+sudo ~/k2exe-rpi-config/k2exe-installer install --updates
+```
+
+Logs go to `/var/log/k2exe-installer.log`. Source builds install to `/usr/local`.
+Run the tests with `python3 -m unittest`.
+
+## Legacy Ansible playbooks
+
+The playbooks below are kept for reference and are partly broken; see
+[docs/PROPOSAL.md](docs/PROPOSAL.md). They need Ansible installed by hand.
+
 I created these to improve upon some of the other raspberry pi installer scripts for ham radio.  By using ansible we can create and describe desired states.  The following tools are installed in a base installation.
 
 - Direwolf
@@ -31,34 +55,6 @@ The following have ansible playbooks but are not included in the default playboo
 - Pilinbpq
 - RTC-ds-1307 (real time clock module)
 - ~~Tinc (Onondaga County AMPRnet config)~~
-
-## Install
-
-# Open a terminal or ssh connection to your newly installed Raspberry Pi
-
-When installing on a new pi I always remember to create an empty file called ssh to enable remote ssh login. Don't forget to change your password upon your first login to the pi.
-
-My procedure:
-login via ssh
-sudo raspi-config
-do the following:
-change password for user
-setup hostname
-expand filesystem to fill sd/ssd card
-configure timezone
-configure wireless region
-
-exit installer and reboot
-then log back and run the following to install this package
-
-```bash
-curl -o- -L https://git.io/JJuqZ | bash 
-```
-
-The installer script will install git and ansible which are both required for installation and updating of software on the pi.
-
-
-I prefer to install on Raspberry Pi 4's with 4 GB of RAM.  If you are using a different model of Pi or less RAM you will need to add a swap file in order to compile some of the software in this tool. I will leave that exercise to the end user but I may integrate a check and helper tool in the future if there is interest.  
 
 Once installed cd into the directory where k2exe-rpi-config was installed/home/pi/k2exe-rpi-config if you used the installer script.
 
